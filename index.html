@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Item Price Estimator - Capture items with your webcam and get instant price estimates">
+    <title>Item Price Estimator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Quicksand:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=psychedelic-v7-layout">
+    <!-- Load TensorFlow.js. This is required to use MobileNet. -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0"></script>
+    <!-- Load the MobileNet model. -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1"></script>
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="title">
+                <span class="icon">📸</span>
+                Item Price Estimator
+            </h1>
+            <p class="subtitle">Capture items and get instant price estimates</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Camera Section -->
+            <section class="camera-section glass-card">
+                <div class="camera-container">
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="canvas" style="display: none;"></canvas>
+                    <div id="camera-status" class="camera-status">
+                        <div class="status-indicator"></div>
+                        <span class="status-text">Initializing camera...</span>
+                    </div>
+                </div>
+
+                <div class="controls">
+
+                    <button id="capture-btn" class="btn btn-primary" disabled>
+                        <span class="btn-icon">📷</span>
+                        <span class="btn-text">Capture Item</span>
+                    </button>
+                    <button id="clear-btn" class="btn btn-secondary">
+                        <span class="btn-icon">🗑️</span>
+                        <span class="btn-text">Clear All</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="icon">🍄</span>
+                        Captured Items
+                    </h2>
+                    <span id="item-count" class="item-count">0 items</span>
+                </div>
+
+                <div class="table-container glass-card">
+                    <table id="results-table" class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Item #</th>
+                                <th>Name</th>
+                                <th>Wear</th>
+                                <th>Description</th>
+                                <th>Estimated Price</th>
+                                <th>Captured At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-body">
+                            <tr class="empty-state">
+                                <td colspan="6">
+                                    <div class="empty-message">
+                                        <span class="empty-icon">📦</span>
+                                        <p>No items captured yet</p>
+                                        <p class="empty-hint">Click "Capture Item" to get started</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div id="pagination-controls" class="pagination-container"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Built with love using vanilla JavaScript</p>
+        </footer>
+    </div>
+
+    <script src="app.js?v=v3-fixed"></script>
+</body>
+
+</html>

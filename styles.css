@@ -1,0 +1,934 @@
+/* ==================== CSS Custom Properties ==================== */
+:root {
+    /* Colors - Psychedelic/Neon Palette */
+    --color-primary: hsl(320, 100%, 50%);
+    /* Hot Pink */
+    --color-primary-light: hsl(320, 100%, 70%);
+    --color-primary-dark: hsl(320, 100%, 40%);
+
+    --color-secondary: hsl(190, 80%, 60%);
+    /* Electric Cyan - Adjusted for readability */
+    --color-accent: hsl(45, 100%, 50%);
+    /* Gold */
+    --color-highlight: hsl(120, 100%, 50%);
+    /* Lime Green */
+
+    --color-bg-dark: hsl(280, 50%, 10%);
+    /* Deep Purple */
+    --color-bg-darker: hsl(280, 60%, 5%);
+    --color-surface: hsla(280, 40%, 15%, 0.7);
+    --color-surface-hover: hsla(280, 40%, 25%, 0.8);
+
+    --color-text-primary: hsl(60, 100%, 95%);
+    --color-text-secondary: hsl(180, 50%, 80%);
+    --color-text-muted: hsl(280, 30%, 60%);
+
+    --color-success: hsl(120, 100%, 40%);
+    --color-warning: hsl(40, 100%, 50%);
+    --color-error: hsl(0, 100%, 60%);
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg,
+            hsl(320, 100%, 50%) 0%,
+            hsl(280, 100%, 50%) 25%,
+            hsl(180, 100%, 50%) 50%,
+            hsl(60, 100%, 50%) 75%,
+            hsl(320, 100%, 50%) 100%);
+
+    --gradient-surface: linear-gradient(135deg,
+            hsla(320, 50%, 20%, 0.6) 0%,
+            hsla(180, 50%, 20%, 0.5) 100%);
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
+    /* Border Radius */
+    --radius-sm: 0.8rem;
+    --radius-md: 1.5rem;
+    --radius-lg: 2rem;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 25px var(--color-primary);
+
+    /* Transitions */
+    --transition-fast: 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --transition-base: 300ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --transition-slow: 500ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    /* Typography */
+    --font-heading: 'Shrikhand', cursive;
+    --font-body: 'Quicksand', sans-serif;
+    --font-family: var(--font-body);
+}
+
+/* ==================== Reset & Base Styles ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    /* Removed overflow-x: hidden to prevent cutting off content */
+    position: relative;
+}
+
+/* ==================== Background ==================== */
+/* ==================== Background ==================== */
+.background-gradient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: conic-gradient(from 0deg at 50% 50%,
+            hsl(320, 100%, 50%),
+            hsl(280, 100%, 50%),
+            hsl(180, 100%, 50%),
+            hsl(60, 100%, 50%),
+            hsl(320, 100%, 50%));
+    opacity: 0.2;
+    z-index: -1;
+    animation: spin-psychedelic 20s linear infinite;
+    filter: blur(80px);
+}
+
+@keyframes spin-psychedelic {
+    from {
+        transform: rotate(0deg) scale(1.5);
+    }
+
+    to {
+        transform: rotate(360deg) scale(1.5);
+    }
+}
+
+/* ==================== Layout ==================== */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+}
+
+/* ==================== Header ==================== */
+.header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    animation: fadeInDown 0.6s ease;
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 400;
+    letter-spacing: 2px;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    filter: drop-shadow(0 0 5px var(--color-primary));
+    transform: rotate(-2deg);
+}
+
+.icon {
+    font-size: 1.2em;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--color-text-secondary);
+    font-weight: 300;
+}
+
+/* ==================== Glass Card Effect ==================== */
+.glass-card {
+    background: var(--color-surface);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg), 0 0 15px hsla(320, 100%, 50%, 0.3);
+    transition: all var(--transition-base);
+}
+
+.glass-card:hover {
+    background: var(--color-surface-hover);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+    transform: translateY(-2px);
+}
+
+/* ==================== Main Content ==================== */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+}
+
+@media (min-width: 1024px) {
+    .main-content {
+        /* Use minmax to allow the camera column to shrink if needed */
+        grid-template-columns: minmax(350px, 450px) 1fr;
+    }
+}
+
+/* ==================== Camera Section ==================== */
+.camera-section {
+    padding: var(--spacing-lg);
+    animation: fadeInLeft 0.6s ease;
+}
+
+.camera-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--color-bg-darker);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: var(--spacing-md);
+    box-shadow: var(--shadow-md), 0 0 10px var(--color-secondary);
+    border: 2px solid var(--color-secondary);
+}
+
+#webcam {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.camera-status {
+    position: absolute;
+    top: var(--spacing-sm);
+    left: var(--spacing-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    background: hsla(0, 0%, 0%, 0.7);
+    backdrop-filter: blur(10px);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-error);
+    animation: pulse 2s ease infinite;
+}
+
+.status-indicator.active {
+    background: var(--color-success);
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.status-text {
+    font-weight: 500;
+}
+
+/* ==================== Controls ==================== */
+.controls {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+.api-key-container {
+    flex: 1;
+    min-width: 200px;
+}
+
+.api-key-input {
+    width: 100%;
+    height: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: hsla(0, 0%, 100%, 0.1);
+    border: 1px solid var(--color-text-secondary);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    font-family: var(--font-family);
+    font-size: 1rem;
+    transition: all var(--transition-base);
+}
+
+.api-key-input:focus {
+    outline: none;
+    background: hsla(0, 0%, 100%, 0.15);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 10px var(--color-primary);
+}
+
+.api-key-input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.btn {
+    flex: 1;
+    min-width: 150px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    /* Larger for the groovy font */
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+}
+
+.btn:hover {
+    transform: scale(1.05) rotate(-1deg);
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.4) 50%, transparent 60%);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.btn:hover::before {
+    transform: translateX(100%);
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: var(--shadow-md), 0 0 15px var(--color-primary);
+    border: 2px solid transparent;
+}
+
+.btn-primary:hover:not(:disabled) {
+    box-shadow: var(--shadow-lg), 0 0 25px var(--color-primary);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(0.8);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--color-secondary);
+    border: 2px solid var(--color-secondary);
+    box-shadow: 0 0 10px hsla(180, 100%, 50%, 0.2);
+}
+
+.btn-secondary:hover {
+    background: var(--color-secondary);
+    color: var(--color-bg-dark);
+    box-shadow: 0 0 20px var(--color-secondary);
+}
+
+.btn-icon {
+    font-size: 1.2em;
+}
+
+.btn-text {
+    position: relative;
+    z-index: 1;
+}
+
+/* ==================== Results Section ==================== */
+.results-section {
+    animation: fadeInRight 0.6s ease;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.item-count {
+    background: var(--gradient-primary);
+    color: white;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==================== Table ==================== */
+.table-container {
+    padding: var(--spacing-md);
+    overflow-x: auto;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 var(--spacing-xs);
+    /* Spacing between rows */
+    font-size: 0.95rem;
+}
+
+.results-table thead th {
+    background: transparent;
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-align: left;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    color: var(--color-secondary);
+    border-bottom: 2px solid var(--color-primary);
+    white-space: nowrap;
+}
+
+.results-table tbody tr {
+    background: hsla(280, 40%, 20%, 0.4);
+    transition: all var(--transition-base);
+}
+
+.results-table tbody tr:hover:not(.empty-state) {
+    background: hsla(280, 40%, 30%, 0.6);
+    transform: scale(1.02);
+    box-shadow: 0 0 15px var(--color-primary);
+}
+
+.results-table td {
+    padding: var(--spacing-sm) var(--spacing-md);
+    color: var(--color-text-primary);
+    border-top: 1px solid transparent;
+    border-bottom: 1px solid transparent;
+}
+
+.results-table td:first-child {
+    border-top-left-radius: var(--radius-sm);
+    border-bottom-left-radius: var(--radius-sm);
+    border-left: 1px solid transparent;
+}
+
+.results-table td:last-child {
+    border-top-right-radius: var(--radius-sm);
+    border-bottom-right-radius: var(--radius-sm);
+    border-right: 1px solid transparent;
+}
+
+/* Row Borders on Hover for that extra pop */
+.results-table tbody tr:hover td {
+    border-color: var(--color-primary);
+}
+
+.item-image {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-base);
+    cursor: pointer;
+    border: 2px solid var(--color-secondary);
+}
+
+.item-image:hover {
+    transform: scale(2) rotate(5deg);
+    box-shadow: 0 0 20px var(--color-secondary);
+    z-index: 10;
+    position: relative;
+}
+
+.price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    text-shadow: 0 0 5px var(--color-accent);
+    font-family: var(--font-body);
+    /* Changed to body font for legibility */
+    letter-spacing: 0.5px;
+}
+
+.wear-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.wear-badge.new {
+    background: hsla(140, 60%, 50%, 0.2);
+    color: var(--color-success);
+}
+
+.wear-badge.like-new {
+    background: hsla(160, 60%, 50%, 0.2);
+    color: hsl(160, 60%, 50%);
+}
+
+.wear-badge.good {
+    background: hsla(200, 80%, 55%, 0.2);
+    color: var(--color-secondary);
+}
+
+.wear-badge.fair {
+    background: hsla(40, 90%, 60%, 0.2);
+    color: var(--color-warning);
+}
+
+.wear-badge.poor {
+    background: hsla(0, 70%, 60%, 0.2);
+    color: var(--color-error);
+}
+
+.description-cell {
+    max-width: 250px;
+    white-space: normal;
+    line-height: 1.4;
+}
+
+.grounding-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--color-text-muted);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.timestamp {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+}
+
+.action-btn {
+    padding: 0.5rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all var(--transition-base);
+    border: 1px solid transparent;
+    margin-left: 0.25rem;
+}
+
+.delete-btn {
+    background: hsla(0, 70%, 60%, 0.1);
+    color: var(--color-error);
+    border-color: hsla(0, 70%, 60%, 0.2);
+}
+
+.delete-btn:hover {
+    background: var(--color-error);
+    color: white;
+    transform: scale(1.1);
+}
+
+.search-btn {
+    background: hsla(200, 80%, 55%, 0.1);
+    color: var(--color-secondary);
+    border-color: hsla(200, 80%, 55%, 0.2);
+}
+
+.search-btn:hover {
+    background: var(--color-secondary);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* ==================== Empty State ==================== */
+.empty-state td {
+    padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+.empty-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    opacity: 0.5;
+}
+
+.empty-message p {
+    margin: var(--spacing-xs) 0;
+}
+
+.empty-hint {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+}
+
+/* ==================== Footer ==================== */
+.footer {
+    text-align: center;
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-lg) 0;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+}
+
+/* ==================== Animations ==================== */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.4s ease;
+}
+
+/* ==================== Responsive Design ==================== */
+@media (max-width: 768px) {
+    .container {
+        padding: var(--spacing-sm);
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .results-table {
+        font-size: 0.85rem;
+    }
+
+    .results-table th,
+    .results-table td {
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .item-image {
+        width: 60px;
+        height: 45px;
+    }
+}
+
+/* ==================== Editable Fields ==================== */
+[contenteditable="true"] {
+    transition: background-color var(--transition-fast);
+    padding: 2px 4px;
+    border-radius: var(--radius-sm);
+}
+
+[contenteditable="true"]:hover {
+    background: hsla(0, 0%, 100%, 0.05);
+    cursor: text;
+}
+
+[contenteditable="true"]:focus {
+    background: hsla(0, 0%, 100%, 0.1);
+    outline: 1px solid var(--color-primary);
+}
+
+/* Wear Select Styling - Psychedelic Theme */
+.wear-select-container {
+    position: relative;
+    display: inline-block;
+    z-index: 5;
+    /* Removed filter: drop-shadow causing issues with transform */
+}
+
+/* Add custom arrow for the dropdown */
+.wear-select-container::after {
+    content: '▼';
+    font-size: 0.7em;
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: inherit;
+    text-shadow: 0 0 5px currentColor;
+    transition: transform 0.3s ease;
+}
+
+.wear-select-container:hover::after {
+    transform: translateY(-50%) scale(1.2);
+}
+
+.wear-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: hsla(280, 60%, 10%, 0.85);
+    /* Increased opacity */
+    /* Removed backdrop-filter to prevent rendering glitch on row hover */
+    border: 2px solid transparent;
+    border-radius: 20px;
+    padding: 8px 32px 8px 16px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    width: 100%;
+    min-width: 150px;
+    /* Ensure wide enough for "Like New" */
+    color: white;
+    /* Default fallback */
+    text-overflow: ellipsis;
+    /* Handle overflow gracefully just in case */
+    white-space: nowrap;
+}
+
+.wear-select:hover {
+    transform: translateY(-2px) scale(1.05);
+    background-color: hsla(280, 60%, 15%, 0.8);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.wear-select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2), 0 0 20px currentColor;
+}
+
+.wear-select option {
+    background-color: var(--color-bg-dark);
+    color: white;
+    padding: 10px;
+    font-weight: 500;
+}
+
+/* Specific Psychedelic Wear Colors */
+.wear-select.new {
+    border-color: #00ff9d;
+    color: #00ff9d;
+    box-shadow: 0 0 10px hsla(157, 100%, 50%, 0.2);
+    text-shadow: 0 0 8px hsla(157, 100%, 50%, 0.5);
+}
+
+.wear-select-container:has(.wear-select.new)::after {
+    color: #00ff9d;
+}
+
+.wear-select.new:hover {
+    box-shadow: 0 0 20px hsla(157, 100%, 50%, 0.4);
+}
+
+.wear-select.like-new {
+    border-color: #00e5ff;
+    color: #00e5ff;
+    box-shadow: 0 0 10px hsla(186, 100%, 50%, 0.2);
+    text-shadow: 0 0 8px hsla(186, 100%, 50%, 0.5);
+}
+
+.wear-select-container:has(.wear-select.like-new)::after {
+    color: #00e5ff;
+}
+
+.wear-select.like-new:hover {
+    box-shadow: 0 0 20px hsla(186, 100%, 50%, 0.4);
+}
+
+.wear-select.good {
+    border-color: #b700ff;
+    color: #b700ff;
+    box-shadow: 0 0 10px hsla(283, 100%, 50%, 0.2);
+    text-shadow: 0 0 8px hsla(283, 100%, 50%, 0.5);
+}
+
+.wear-select-container:has(.wear-select.good)::after {
+    color: #b700ff;
+}
+
+.wear-select.good:hover {
+    box-shadow: 0 0 20px hsla(283, 100%, 50%, 0.4);
+}
+
+.wear-select.fair {
+    border-color: #ff9500;
+    color: #ff9500;
+    box-shadow: 0 0 10px hsla(35, 100%, 50%, 0.2);
+    text-shadow: 0 0 8px hsla(35, 100%, 50%, 0.5);
+}
+
+.wear-select-container:has(.wear-select.fair)::after {
+    color: #ff9500;
+}
+
+.wear-select.fair:hover {
+    box-shadow: 0 0 20px hsla(35, 100%, 50%, 0.4);
+}
+
+.wear-select.poor {
+    border-color: #ff0055;
+    color: #ff0055;
+    box-shadow: 0 0 10px hsla(340, 100%, 50%, 0.2);
+    text-shadow: 0 0 8px hsla(340, 100%, 50%, 0.5);
+}
+
+.wear-select-container:has(.wear-select.poor)::after {
+    color: #ff0055;
+}
+
+.wear-select.poor:hover {
+    box-shadow: 0 0 20px hsla(340, 100%, 50%, 0.4);
+
+
+}
+
+/* ==================== Pagination ==================== */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 0.5rem;
+}
+
+.pagination-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.pagination-btn:hover:not(.active):not(:disabled) {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.pagination-btn.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 15px var(--color-primary);
+    transform: scale(1.1);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: rgba(0, 0, 0, 0.1);
+}
